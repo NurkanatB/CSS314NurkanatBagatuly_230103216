@@ -1,0 +1,32 @@
+==============================================================================
+Hybrid MPI-CUDA & cache-line lab | mode=CPU_COMPATIBILITY | ranks=4 | user=mynick
+OS=Windows 10 (Windows-10-10.0.19045-SP0) | Python 3.14.5 | numpy 2.5.3 | numba 0.68.0
+CPU=AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD | logical cores=12 | line=64 B (assumed)
+MPI=Microsoft MPI 10.1.12498.52
+GPU=NVIDIA GeForce GTX 1650 Ti | UUID=GPU-63ce3938-6c12-c754-fee3-3feff17bf5a6 | CC=7.5 | CUDA usable=False
+INSTANCE_SEED=0xda25f2ecb0f7e3fd | shm window 64B-aligned=True | 4 ranks share GPU0=NOT_EXECUTED
+domain 512x512, local 256x256 (padded 258x258), dx=1/513=1.949318e-03
+kappa_max=1.5  dt_max=dx^2/(4 kappa_max)=6.333066e-07  dt=5.066453e-07  (dt/dt_max=0.80)
+==============================================================================
+halo exchange max |ghost - analytic neighbour value| = 0.000e+00
+[serialized] global energy step 0   = 2.010619297610e-02
+[serialized] global energy step 100 = 1.985406419971e-02
+[serialized] global energy step 200 = 1.961799578176e-02
+[serialized] global energy step 300 = 1.939741819745e-02
+[serialized] 300 steps: 299.833 ms (slowest rank)
+[overlapped] global energy step 0   = 2.010619297610e-02
+[overlapped] global energy step 100 = 1.985406419971e-02
+[overlapped] global energy step 200 = 1.961799578176e-02
+[overlapped] global energy step 300 = 1.939741819745e-02
+[overlapped] 300 steps: 278.536 ms (slowest rank)
+cross-mode parity: max_diff(serialized, overlapped) over all ranks = 0.000e+00 (tol 1e-12)
+speed ratio serialized/overlapped = 1.076  (measured; >1 would mean overlap helped)
+distributed vs serial CPU reference: max diff = 0.000e+00 (tol 1e-10)
+PTX audit: NOT_EXECUTED  counts={'st.shared': None, 'ld.shared': None, 'bar.sync': None, 'st.shared.f64': None, 'ld.shared.f64': None}
+LLVM audit: {'load_i64': 1, 'store_i64': 1, 'asm_sideeffect_memory_barrier': 1, 'atomic_or_volatile': 0, 'add_i64': 3, 'vector_ops': 0, 'phi_nodes': 1}
+stride=1  (  8 B):     546.46 ms  (13.662 ns/update) reps=['0.548', '0.567', '0.546'] value_check=True
+stride=8  ( 64 B):      30.81 ms  (0.770 ns/update) reps=['0.031', '0.040', '0.078'] value_check=True
+stride=16 (128 B):      33.50 ms  (0.837 ns/update) reps=['0.033', '0.072', '0.071'] value_check=True
+false-sharing slowdown (s1/s8) = 17.735x | s8/s16 = 0.920x | node ranks=4 on 12 logical core(s)
+validation: {'halo_exchange': 'PASS', 'serialized_vs_overlapped_parity': 'PASS', 'reference_comparison': 'PASS', 'cfl_condition': 'PASS', 'finite_fields': 'PASS', 'shm_window_alignment_64B': 'PASS', 'cache_benchmark_value_check': 'PASS', 'gpu_kernels': 'NOT_EXECUTED', 'ptx_audit': 'NOT_EXECUTED', 'llvm_audit': 'EXECUTED', 'four_ranks_share_gpu0': 'NOT_EXECUTED', 'overall': 'PASS_CPU_COMPATIBILITY_GPU_TESTS_NOT_EXECUTED', 'submittable': False}
+manifest written: C:\Users\user\PycharmProjects\PythonProject\hybrid-mpi-cuda-cache\hybrid_lab_manifest.json | schema problems: none

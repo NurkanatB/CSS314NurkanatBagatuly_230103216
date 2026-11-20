@@ -1,0 +1,205 @@
+{
+  "github_username": "mynick",
+  "operating_system": "Windows 10 (Windows-10-10.0.19045-SP0)",
+  "python_version": "3.14.5",
+  "cpu_model": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "cpu_core_count": 12,
+  "cpu_cache_line_bytes": 64,
+  "cpu_cache_line_source": "assumed",
+  "mpi_implementation": "Microsoft MPI 10.1.12498.52",
+  "mpi_rank_count": 4,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_uuid": "GPU-63ce3938-6c12-c754-fee3-3feff17bf5a6",
+  "gpu_memory_total_mib": 4096.0,
+  "gpu_memory_free_mib": 3962.0,
+  "cuda_compute_capability": "7.5",
+  "four_ranks_share_gpu0": "NOT_EXECUTED",
+  "execution_mode": "CPU_COMPATIBILITY",
+  "INSTANCE_SEED": 15719237172801823741,
+  "INSTANCE_SEED_hex": "0xda25f2ecb0f7e3fd",
+  "seed_inputs": {
+    "cpu_signature": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD|cores=12|line=64",
+    "gpu_uuid": "GPU-63ce3938-6c12-c754-fee3-3feff17bf5a6"
+  },
+  "domain": {
+    "global_interior": [
+      512,
+      512
+    ],
+    "local_interior": [
+      256,
+      256
+    ],
+    "local_padded": [
+      258,
+      258
+    ],
+    "process_grid": [
+      2,
+      2
+    ],
+    "dx": 0.001949317738791423,
+    "boundary": "Dirichlet u=0 on the unit-square boundary"
+  },
+  "stencil_steps": 300,
+  "kappa_max": 1.5,
+  "kappa_max_sampled": 1.4999953121503882,
+  "lambda_damp": 0.15,
+  "dt": 5.066452862355874e-07,
+  "dt_max": 6.333066077944843e-07,
+  "dt_over_dt_max": 0.7999999999999999,
+  "serialized_time_ms": 299.83290238305926,
+  "overlapped_time_ms": 278.5363979637623,
+  "gpu_serialized_ms": "NOT_EXECUTED",
+  "gpu_overlapped_ms": "NOT_EXECUTED",
+  "cpu_serialized_ms": 299.83290238305926,
+  "cpu_overlapped_ms": 278.5363979637623,
+  "serialized_over_overlapped": 1.0764586049614517,
+  "max_numerical_difference": 0.0,
+  "max_diff_vs_serial_reference": 0.0,
+  "halo_max_error": 0.0,
+  "global_energy": {
+    "serialized": {
+      "0": 0.020106192976103235,
+      "100": 0.019854064199710753,
+      "200": 0.0196179957817606,
+      "300": 0.01939741819745057
+    },
+    "overlapped": {
+      "0": 0.020106192976103235,
+      "100": 0.019854064199710753,
+      "200": 0.0196179957817606,
+      "300": 0.01939741819745057
+    },
+    "definition": "E = dx^2 * sum(u^2), cart_comm.allreduce(SUM)"
+  },
+  "cache_benchmark": {
+    "per_stride": {
+      "1": {
+        "stride": 1,
+        "spacing_bytes": 8,
+        "repeats_s": [
+          0.5484899999573827,
+          0.5672874003648758,
+          0.546461199875921
+        ],
+        "latency_s": 0.546461199875921,
+        "ns_per_update": 13.661529996898025,
+        "per_rank_last_s": [
+          0.546461199875921,
+          0.5276098996400833,
+          0.5446362001821399,
+          0.5452274000272155
+        ],
+        "value_check_pass": true
+      },
+      "8": {
+        "stride": 8,
+        "spacing_bytes": 64,
+        "repeats_s": [
+          0.030812399927526712,
+          0.039725900162011385,
+          0.07845330005511642
+        ],
+        "latency_s": 0.030812399927526712,
+        "ns_per_update": 0.7703099981881678,
+        "per_rank_last_s": [
+          0.03415810037404299,
+          0.07845330005511642,
+          0.021396399941295385,
+          0.04041090002283454
+        ],
+        "value_check_pass": true
+      },
+      "16": {
+        "stride": 16,
+        "spacing_bytes": 128,
+        "repeats_s": [
+          0.03349649999290705,
+          0.07198459981009364,
+          0.07137709995731711
+        ],
+        "latency_s": 0.03349649999290705,
+        "ns_per_update": 0.8374124998226762,
+        "per_rank_last_s": [
+          0.07137709995731711,
+          0.010718599893152714,
+          0.02058809995651245,
+          0.021017000079154968
+        ],
+        "value_check_pass": true
+      }
+    },
+    "summary": {
+      "iters_per_rank": 40000000,
+      "ranks_on_node": 4,
+      "false_sharing_slowdown_ratio_s1_over_s8": 17.735106683064043,
+      "padding_64B_vs_128B_ratio_s8_over_s16": 0.9198692381010345,
+      "padding_128B_vs_64B_percent_faster": -8.711103554716795
+    }
+  },
+  "ptx_audit": {
+    "status": "NOT_EXECUTED",
+    "reason": "no real CUDA device (PTX only exists for a compiled GPU kernel)",
+    "counts": {
+      "st.shared": null,
+      "ld.shared": null,
+      "bar.sync": null,
+      "st.shared.f64": null,
+      "ld.shared.f64": null
+    }
+  },
+  "llvm_audit": {
+    "status": "EXECUTED",
+    "kernel": {
+      "load_i64": 1,
+      "store_i64": 1,
+      "asm_sideeffect_memory_barrier": 1,
+      "atomic_or_volatile": 0,
+      "add_i64": 3,
+      "vector_ops": 0,
+      "phi_nodes": 1
+    },
+    "excerpt": [
+      "br i1 %.10676.not, label %B140, label %B74.lr.ph",
+      "%lsr.iv = phi i64 [ %1, %B74.lr.ph ], [ %lsr.iv.next, %B74 ]",
+      "%.174 = load i64, ptr %sunkaddr1, align 8",
+      "store i64 %.176, ptr %sunkaddr1, align 8",
+      "tail call void asm sideeffect \"\", \"~{memory}\"() #0",
+      "br i1 %.106, label %B74, label %B140"
+    ],
+    "control_without_barrier": {
+      "stats": {
+        "load_i64": 1,
+        "store_i64": 1,
+        "asm_sideeffect_memory_barrier": 0,
+        "atomic_or_volatile": 0,
+        "add_i64": 1,
+        "vector_ops": 0,
+        "phi_nodes": 0
+      },
+      "excerpt": [
+        "br i1 %.10676.not, label %B120, label %B74.lr.ph",
+        "%.173.promoted = load i64, ptr %.173, align 8",
+        "store i64 %1, ptr %.173, align 8"
+      ]
+    },
+    "interpretation": "barrier kernel: a load and a store of the shared slot are expected INSIDE the loop; the control kernel shows whether LLVM hoisted the slot into a register. Counts depend on LLVM version, target CPU and optimisation level."
+  },
+  "validation_status": {
+    "halo_exchange": "PASS",
+    "serialized_vs_overlapped_parity": "PASS",
+    "reference_comparison": "PASS",
+    "cfl_condition": "PASS",
+    "finite_fields": "PASS",
+    "shm_window_alignment_64B": "PASS",
+    "cache_benchmark_value_check": "PASS",
+    "gpu_kernels": "NOT_EXECUTED",
+    "ptx_audit": "NOT_EXECUTED",
+    "llvm_audit": "EXECUTED",
+    "four_ranks_share_gpu0": "NOT_EXECUTED",
+    "overall": "PASS_CPU_COMPATIBILITY_GPU_TESTS_NOT_EXECUTED",
+    "submittable": false
+  },
+  "execution_timestamp_utc": "2026-11-20T10:09:18.562566+00:00"
+}
