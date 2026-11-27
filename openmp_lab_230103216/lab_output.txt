@@ -1,0 +1,29 @@
+Backend: omp | Logical Cores: 12 | Student: 230103216
+[Task 1.1] 8 threads (10 runs): lost_counts min/max = 909217/1300341, max_hist_disc = 25139, max_w_disc = 3.513298e+04
+[Task 1.2] threads=1: active_workers=1, max_w_diff_vs_1t=0.000e+00
+[Task 1.2] threads=2: active_workers=2, max_w_diff_vs_1t=2.707e-09
+[Task 1.2] threads=4: active_workers=4, max_w_diff_vs_1t=2.532e-09
+[Task 1.2] threads=8: active_workers=8, max_w_diff_vs_1t=2.430e-09
+[Task 2.1] unpadded_state_omp @ 1 threads: 0.0508 s
+[Task 2.1] unpadded_state_omp @ 2 threads: 0.0499 s
+[Task 2.1] unpadded_state_omp @ 4 threads: 0.0505 s
+[Task 2.1] unpadded_state_omp @ 8 threads: 0.0547 s
+[Task 2.3] padded_state_omp @ 1 threads: 0.0496 s (unpadded/padded = 1.02x)
+[Task 2.3] padded_state_omp @ 2 threads: 0.0502 s (unpadded/padded = 0.99x)
+[Task 2.3] padded_state_omp @ 4 threads: 0.0505 s (unpadded/padded = 1.00x)
+[Task 2.3] padded_state_omp @ 8 threads: 0.0553 s (unpadded/padded = 0.99x)
+[Task 2.3] 8-thread unpadded/padded ratio: 0.99x
+[Task 3.3] static: 0.0351s, LIR=1.0004x | balanced: 0.0344s, LIR=1.0017x | max_diff=0.000e+00
+[Task 4.2] threads=1: time=0.6058s, final_max_delta=5.096e-02, speedup=1.00x
+[Task 4.2] threads=2: time=0.4194s, speedup=1.44x, max_abs_diff_vs_1t=0.000e+00
+[Task 4.2] threads=4: time=0.1138s, speedup=5.32x, max_abs_diff_vs_1t=0.000e+00
+[Task 4.2] threads=8: time=1.8683s, speedup=0.32x, max_abs_diff_vs_1t=0.000e+00
+=== OPENMP PYTHON LAB VERIFICATION BUNDLE ===
+{
+  "instructor": "Instructor - Sufyan bin Uzayr",
+  "student_name": "Nurkanat Bagdatuly",
+  "student_id": 230103216,
+  "omp_layer": "omp",
+  "cpu_cores": 12,
+  "verification_digest": "C8E0D5AF0A3DC38FE186"
+}
